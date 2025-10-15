@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Pagi, Sayang 💞</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- audio + tombol -->
+  <audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="playMusic">🎵 Putar Musik</button>
+
+  <div class="overlay">
+    <div class="content">
+      <h1>Selamat Pagi, Sayang 🌸</h1>
+      <p id="quote"></p>
+      <button id="nextBtn">Next 💌</button>
+      <p id="finalMessage" class="hidden">Aku sayang kamu selamanya 💞</p>
+    </div>
+  </div>
+
+  <!-- ⬇️ script diletakkan di bagian bawah sini -->
+  <script>
+    const quotes = [
+      "Selamat pagi, semoga senyummu hari ini seindah mentari yang terbit. ☀️",
+      "Hari baru dimulai, dan kamu adalah alasanku untuk tetap bersemangat. 💞",
+      "Kopi bisa menghangatkan tubuh, tapi kamu menghangatkan hatiku. ☕❤️",
+      "Jangan lupa tersenyum hari ini ya, biar dunia ikut bahagia. 🌷",
+      "Semangat terus cintaku, aku selalu ada buatmu. 💫"
+    ];
+
+    let index = 0;
+    const quoteElement = document.getElementById('quote');
+    const nextBtn = document.getElementById('nextBtn');
+    const finalMessage = document.getElementById('finalMessage');
+
+    function showQuote() {
+      quoteElement.style.opacity = 0;
+      setTimeout(() => {
+        quoteElement.textContent = quotes[index];
+        quoteElement.style.opacity = 1;
+      }, 300);
+    }
+
+    showQuote();
+
+    nextBtn.addEventListener('click', () => {
+      if (index < quotes.length - 1) {
+        index++;
+        showQuote();
+      } else {
+        quoteElement.style.display = 'none';
+        nextBtn.style.display = 'none';
+        finalMessage.classList.remove('hidden');
+        finalMessage.classList.add('fadeIn');
+      }
+    });
+
+    // 🎵 script tambahan untuk tombol musik
+    const music = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playMusic');
+
+    playBtn.addEventListener('click', () => {
+      music.play();
+      playBtn.style.display = 'none'; // tombol hilang setelah diklik
+    });
+  </script>
+</body>
+</html>
